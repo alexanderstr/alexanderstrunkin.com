@@ -1,0 +1,18 @@
+# Alexander Strunkin
+
+> Founder, product leader, and 0→1 builder based in New York City. Five startups as founder or early employee (GreenLite, Tennr, Deako, Limeade, GradeEdge), a dozen more backed. Led 10 product teams in Indeed's incubator and a Y Combinator Startup School batch. Immigrated to the U.S. from Russia at 19. Writes about building, product judgment, AI, and reinvention.
+
+- [About Alexander](https://alexanderstrunkin.com/): background, career highlights, and personal story
+- [LinkedIn](https://www.linkedin.com/in/alexanderstr/)
+
+## Writing
+
+- [Radical Focus](https://alexanderstrunkin.com/writing/radical-focus/) (2026-11): What the founders behind enduring companies had in common: they picked one bet and went all the way in, and built their teams the same way.
+- [How Fast Does Your Team Find Out It Was Wrong?](https://alexanderstrunkin.com/writing/how-fast-does-your-team-find-out-it-was-wrong/) (2026-08): Why collapsing design, product, and engineering into a single “AI builder” deletes the checkpoints that catch bad decisions before they ship.
+- [Value Accrues to Scarcity](https://alexanderstrunkin.com/writing/value-accrues-to-scarcity/) (2026-08): As AI infrastructure commoditizes, the scarce and valuable work is knowing what to build and turning a capability into something customers pay for.
+- [Each Fix Creates the Next Problem](https://alexanderstrunkin.com/writing/each-fix-creates-the-next-problem/) (2026-07): From hiring sprees to layoffs to the 0→1 comeback: the tech industry never finds balance, and each fix sets up the next problem.
+- [Reading Note: The AI Layoff Trap](https://alexanderstrunkin.com/writing/the-ai-layoff-trap/) (2026-04): A reading note on an arXiv paper showing how competition can trap firms into automating far past what's good for workers or owners.
+- [A Summer with Ten Therapists](https://alexanderstrunkin.com/writing/a-summer-with-ten-therapists/) (2026-03): How I treated finding a therapist as an experiment (ten therapists, one summer, a clear decision process) and why it paid off far beyond mental health.
+- [Finding the Right Room](https://alexanderstrunkin.com/writing/finding-the-right-room/) (2026-01): I got kicked out of high school for the same reason I was later offered a full university scholarship. A lesson about finding the right room instead of fixing yourself to fit the wrong one.
+
+Full index: https://alexanderstrunkin.com/writing/

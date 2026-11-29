@@ -5,9 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alexander Strunkin</title>
   <meta name="description" content="Alexander Strunkin — founder, product leader, and 0→1 builder. Five startups as founder or early employee, a dozen more backed." />
+  <link rel="canonical" href="https://alexanderstrunkin.com/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Alexander Strunkin" />
+  <meta property="og:title" content="Alexander Strunkin" />
+  <meta property="og:description" content="Alexander Strunkin — founder, product leader, and 0→1 builder. Five startups as founder or early employee, a dozen more backed." />
+  <meta property="og:url" content="https://alexanderstrunkin.com/" />
+  <meta property="og:image" content="https://alexanderstrunkin.com/photo-1200.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://alexanderstrunkin.com/#person",
+      "name": "Alexander Strunkin",
+      "url": "https://alexanderstrunkin.com/",
+      "image": "https://alexanderstrunkin.com/photo-1200.jpg",
+      "description": "Founder, product leader, and 0→1 builder. Five startups as founder or early employee, a dozen more backed. Former leader of Indeed's incubator and a Y Combinator Startup School batch.",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "New York City"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/alexanderstr/",
+        "https://www.instagram.com/alexanderstrunkin/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://alexanderstrunkin.com/#website",
+      "url": "https://alexanderstrunkin.com/",
+      "name": "Alexander Strunkin",
+      "publisher": {
+        "@id": "https://alexanderstrunkin.com/#person"
+      }
+    }
+  ]
+}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -309,6 +350,19 @@
     }
 
     /* ── Closing zone (Writing · Find me · Footer) ── */
+    .writing-nav {
+      display: inline-block;
+      margin-top: var(--sp-2);
+      font-size: var(--fs-label);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blood);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 1px;
+    }
+    .writing-nav:hover { color: var(--ink); }
     .book-section {
       border-top: 1px solid var(--line);
       padding-top: var(--sp-6);
@@ -349,6 +403,28 @@
       font-weight: 400;
       margin-top: var(--sp-2);
     }
+
+    .essay-list { list-style: none; }
+    .essay-list li + li { margin-top: var(--sp-3); }
+    .essay-list .book-link { text-decoration: none; }
+    .essay-list .book-link:hover .book-title { color: var(--blood); }
+    .essay-list time {
+      display: block;
+      margin-top: 2px;
+      font-size: var(--fs-small);
+      color: var(--faint);
+    }
+
+    .more-writing {
+      margin-top: var(--sp-4);
+      font-size: var(--fs-secondary);
+      color: var(--faint);
+    }
+    .more-writing a {
+      color: var(--blood);
+      text-underline-offset: 0.2em;
+    }
+    .more-writing a:hover { color: var(--ink); }
 
     .links-section { margin-top: var(--sp-6); }
 
@@ -410,9 +486,10 @@
       <div class="masthead-id">
         <h1>Alexander Strunkin</h1>
         <p class="tagline">Founder &nbsp;·&nbsp; Immigrant &nbsp;·&nbsp; Builder &nbsp;·&nbsp; Collector of Stories</p>
+        <a class="writing-nav" href="writing/">Writing</a>
       </div>
       <div class="portrait">
-        <img src="photo.jpg" alt="Alexander Strunkin" />
+        <img src="photo-400.jpg" alt="Alexander Strunkin" width="400" height="400" />
       </div>
     </header>
 
@@ -519,11 +596,12 @@
     <!-- Writing -->
     <div class="book-section">
       <p class="label">Writing</p>
-      <div class="book-link is-disabled">
-        <span class="book-title">Life Stories</span>
-        <span class="book-soon">Coming soon</span>
-      </div>
-      <p class="book-desc">Essays on immigration, ambition, friendship, reinvention, and the strange turns that make a life.</p>
+      <ul class="essay-list">
+        <li><a class="book-link" href="writing/radical-focus/"><span class="book-title">Radical Focus</span></a><time datetime="2026-11">November 2026</time></li>
+        <li><a class="book-link" href="writing/how-fast-does-your-team-find-out-it-was-wrong/"><span class="book-title">How Fast Does Your Team Find Out It Was Wrong?</span></a><time datetime="2026-08">August 2026</time></li>
+        <li><a class="book-link" href="writing/value-accrues-to-scarcity/"><span class="book-title">Value Accrues to Scarcity</span></a><time datetime="2026-08">August 2026</time></li>
+      </ul>
+      <p class="more-writing"><a href="writing/">All writing →</a> &nbsp;·&nbsp; <a href="writing/#favorites">Personal favorites</a></p>
     </div>
 
     <!-- Find me -->

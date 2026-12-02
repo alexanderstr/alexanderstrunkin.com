@@ -1,47 +1,6 @@
-/* Shared styles for /writing — mirrors the homepage's tokens */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --paper: #f6f1e7;
-  --ink:   #211d18;
-  --muted: #6a6153;
-  --faint: #8f8676;
-  --line:  #d8cfbd;
-  --blood: #8a2b22;
-
-  --serif: 'Fraunces', Georgia, serif;
-  --sans:  'Hanken Grotesk', system-ui, sans-serif;
-
-  --sp-1: 8px;  --sp-2: 16px; --sp-3: 24px; --sp-4: 32px;
-  --sp-5: 40px; --sp-6: 48px; --sp-7: 64px; --sp-8: 80px;
-  --measure: 37rem;
-}
-
-html { font-size: 16px; }
-
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  padding: 0 var(--sp-4);
-}
-
-.container { max-width: 760px; margin: 0 auto; padding: var(--sp-5) 0 var(--sp-8); }
-
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+/* Writing pages. Colours, sizes and spacing come from /site.css. */
 a:hover { color: var(--blood); }
 
-.label {
-  font-family: var(--sans);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--blood);
-}
 
 /* ── Site header (same on every writing page) ── */
 .site-head {
@@ -54,12 +13,12 @@ a:hover { color: var(--blood); }
 .site-name {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: 1.25rem;
+  font-size: var(--fs-body);
   letter-spacing: -0.01em;
   text-decoration: none;
 }
 .site-nav a {
-  font-size: 0.74rem;
+  font-size: var(--fs-label);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -69,83 +28,104 @@ a:hover { color: var(--blood); }
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--blood); }
 
 /* ── Page title (index + essays share one size) ── */
-.page-head { padding-top: var(--sp-7); max-width: var(--measure); }
+.page-head { padding-top: 48px; max-width: none; }
 .page-head h1 {
   font-family: var(--serif);
   font-optical-sizing: auto;
   font-weight: 500;
-  font-size: clamp(2.1rem, 4.6vw, 3rem);
+  font-size: var(--fs-display);
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
 .page-head .dek,
 .page-head .byline {
   margin-top: var(--sp-2);
-  font-size: 1.06rem;
+  font-size: var(--fs-body);
   color: var(--muted);
 }
-.page-head .byline { font-size: 0.96rem; }
+.page-head .byline { font-size: var(--fs-small); color: var(--faint); }
 
 /* ── Writing index ── */
-.list-section { margin-top: var(--sp-7); max-width: var(--measure); }
-.list-section .label { margin-bottom: var(--sp-2); }
+.list-section { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--line); }
+.page-head + .list-section { border-top: 0; padding-top: 0; }
 
-.entry { padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
-.entry:first-of-type { border-top: 0; padding-top: var(--sp-1); }
+/* One rule per section; essays separated by space, not lines */
+.list-section .label { margin-bottom: var(--gap-m); }
+.entry + .entry { margin-top: var(--gap-m); }
+/* Favorites: titles only, so they don't repeat the full list */
+.list-section.compact .entry + .entry { margin-top: var(--sp-2); }
+.list-section.compact .entry p { display: none; }
 .entry h2 {
   font-family: var(--serif);
   font-optical-sizing: auto;
   font-weight: 500;
-  font-size: 1.4rem;
+  font-size: var(--fs-title);
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
 .entry h2 a { text-decoration: none; }
 .entry h2 a:hover { text-decoration: underline; }
-.entry time { display: block; margin-top: 2px; font-size: 0.85rem; color: var(--faint); }
-.entry p { margin-top: var(--sp-1); font-size: 0.96rem; color: var(--muted); }
+.entry time { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--faint); }
+.entry p { margin-top: var(--sp-1); font-size: var(--fs-body); color: var(--muted); }
 
 .fav-mark { color: var(--blood); font-size: 0.8em; margin-left: 0.3em; vertical-align: 0.1em; }
 
 /* ── Essay body: serif, comfortable measure ── */
 .essay {
-  margin-top: var(--sp-5);
-  padding-top: var(--sp-5);
-  border-top: 2px solid var(--ink);
-  max-width: var(--measure);
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  max-width: none;
 }
 .essay p {
   font-family: var(--serif);
   font-optical-sizing: auto;
-  font-size: 1.2rem;
+  font-size: var(--fs-read);
   line-height: 1.65;
   margin-bottom: 1.15em;
 }
 .essay blockquote {
-  margin: var(--sp-3) 0;
-  padding-left: var(--sp-3);
+  margin: 24px 0;
+  padding-left: 24px;
   border-left: 2px solid var(--blood);
 }
 .essay blockquote p { font-style: italic; color: var(--ink); }
 .essay cite { font-style: italic; }
 
-/* ── Footer ── */
-.site-foot {
-  margin-top: var(--sp-8);
-  padding-top: var(--sp-3);
+/* ── Author block (end of each essay) ── */
+.author {
+  margin-top: 48px;
+  padding-top: 32px;
   border-top: 1px solid var(--line);
   display: flex;
-  justify-content: space-between;
-  gap: var(--sp-3);
-  flex-wrap: wrap;
-  font-size: 0.85rem;
+  gap: 16px;
+  align-items: center;
+}
+.author img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; }
+.author-name { font-family: var(--serif); font-weight: 500; font-size: var(--fs-body); line-height: 1.3; }
+.author-tag { display: flex; flex-wrap: wrap; gap: 2px 0; margin-top: 2px; font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.author-tag span + span::before { content: "·"; margin: 0 0.6em; }
+.author-cta { display: inline-block; margin-top: 6px; color: var(--blood); font-weight: 500; }
+.author-cta:hover { color: var(--ink); }
+.author + .site-foot { margin-top: 32px; }
+
+/* ── Footer ── */
+.site-foot {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--fs-small);
   color: var(--faint);
 }
 .site-foot a { color: var(--muted); }
-.site-foot .next { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--blood); }
+.site-foot .next { font-family: var(--serif); font-style: italic; font-size: var(--fs-body); color: var(--blood); }
 
 @media (max-width: 620px) {
-  body { padding: 0 var(--sp-3); }
-  .page-head { padding-top: var(--sp-6); }
-  .essay p { font-size: 1.12rem; }
+  .author-tag { gap: 2px 14px; }
+  .author-tag span + span::before { content: none; }
+  .page-head { padding-top: 48px; }
 }

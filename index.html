@@ -46,435 +46,199 @@
   ]
 }
   </script>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,WONK@0,9..144,400..600,0..1;1,9..144,400..500,0..1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/site.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    .subhead, .book-title { text-wrap: balance; }
 
-    :root {
-      /* ── Broadsheet palette ── */
-      --paper: #f6f1e7;      /* warm ivory */
-      --ink:   #211d18;      /* near-black, warm */
-      --muted: #6a6153;      /* AA on paper */
-      --faint: #8f8676;      /* labels / captions */
-      --line:  #d8cfbd;      /* hairline rules */
-      --blood: #8a2b22;      /* editorial oxblood — the only color */
+    /* Shared label */
+    .label { margin-bottom: var(--gap-m); }
 
-      /* ── Type scale (Fraunces display · Hanken body) ── */
-      --fs-name:      clamp(2.3rem, 5.2vw, 3.3rem);
-      --fs-standfirst:clamp(1.35rem, 2.2vw, 1.6rem);
-      --fs-proof:     1.18rem;
-      --fs-body:      1.06rem;
-      --fs-secondary: 0.96rem;
-      --fs-small:     0.85rem;
-      --fs-label:     0.74rem;
-
-      /* ── Spacing (8px base) ── */
-      --sp-1: 8px;  --sp-2: 16px; --sp-3: 24px; --sp-4: 32px;
-      --sp-5: 40px; --sp-6: 48px; --sp-7: 64px; --sp-8: 80px; --sp-9: 112px;
-
-      --serif: 'Fraunces', Georgia, serif;
-      --sans:  'Hanken Grotesk', system-ui, sans-serif;
-      --measure: 37rem;
-    }
-
-    html { font-size: 16px; scroll-behavior: smooth; }
-
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0 var(--sp-4);
-    }
-
-    .container {
-      width: 100%;
-      max-width: 760px;
-      padding: var(--sp-7) 0 var(--sp-8);
-    }
-
-    /* Reading measure for prose blocks */
-    .lede, .synthesis, .bridge, .bio, .book-desc { max-width: var(--measure); }
-
-    /* Shared quiet label */
-    .label {
-      font-family: var(--sans);
-      font-size: var(--fs-label);
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--blood);
+    /* Section break: thin rule, equal space above and below */
+    .section {
+      margin-top: calc(var(--gap-l) / 2);
+      padding-top: calc(var(--gap-l) / 2);
+      border-top: 1px solid var(--line);
     }
 
     /* ── Masthead ── */
     .masthead {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: var(--sp-4);
-      padding-bottom: var(--sp-3);
-      border-bottom: 2px solid var(--ink);
+      align-items: center;
+      gap: var(--gap-m);
     }
-
     .masthead h1 {
       font-family: var(--serif);
       font-optical-sizing: auto;
       font-weight: 500;
-      font-size: var(--fs-name);
-      line-height: 0.98;
+      font-size: var(--fs-display);
+      line-height: 1;
       letter-spacing: -0.02em;
-      margin-bottom: var(--sp-2);
     }
-
     .tagline {
-      font-family: var(--sans);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+      margin-top: var(--gap-s);
       font-size: var(--fs-label);
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
     }
-
+    .tagline span + span::before { content: "·"; margin: 0 0.7em; }
     .portrait {
       flex-shrink: 0;
-      width: 92px;
-      height: 92px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
       overflow: hidden;
     }
     .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 
-    /* ── Lede / standfirst ── */
-    .lede { padding-top: var(--sp-6); }
-
-    .lede .standfirst {
+    /* ── Lede ── */
+    .standfirst {
       font-family: var(--serif);
       font-optical-sizing: auto;
       font-weight: 400;
-      font-size: var(--fs-standfirst);
-      line-height: 1.35;
+      font-size: var(--fs-title);
+      line-height: 1.4;
       letter-spacing: -0.01em;
-      color: var(--ink);
-      margin-bottom: var(--sp-3);
     }
+    .standfirst .hl { font-style: italic; font-weight: 500; color: var(--blood); white-space: nowrap; }
+    .lede p + p { margin-top: 20px; }
 
-    .lede .standfirst .hl {
-      font-style: italic;
-      font-weight: 500;
-      color: var(--blood);
-      white-space: nowrap;
-    }
-
-    .lede p:last-child {
-      font-size: var(--fs-body);
-      line-height: 1.7;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    /* ── Proof — light bullet list ── */
-    .proof {
-      list-style: none;
-      margin-top: var(--sp-7);
-      max-width: var(--measure);
-    }
-
+    /* ── Proof list ── */
+    .proof { list-style: none; margin-top: var(--gap-m); }
     .proof li {
       position: relative;
-      padding-left: var(--sp-3);
-      margin-bottom: var(--sp-3);
-      font-size: var(--fs-secondary);
+      padding-left: 22px;
       line-height: 1.6;
-      color: var(--muted);
-      font-weight: 400;
     }
-    .proof li:last-child { margin-bottom: 0; }
-
+    .proof li + li { margin-top: 16px; }
     .proof li::before {
       content: "";
       position: absolute;
-      left: 3px;
-      top: 0.66em;
+      left: 2px;
+      top: calc(0.8em - 2.5px);
       width: 5px;
       height: 5px;
       border-radius: 50%;
       background: var(--blood);
     }
+    .proof-name { font-family: var(--serif); font-optical-sizing: auto; font-weight: 600; letter-spacing: -0.01em; }
+    .proof strong { font-weight: 600; }
 
-    .proof-name {
-      font-family: var(--serif);
-      font-optical-sizing: auto;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-    }
-
-    .deako-demo {
-      margin-top: var(--sp-1);
-    }
-
+    .deako-demo { margin-top: 6px; }
     .deako-demo summary {
       width: fit-content;
+      font-size: var(--fs-small);
       color: var(--blood);
       cursor: pointer;
       text-decoration: underline;
       text-underline-offset: 0.2em;
     }
-
-    .deako-demo figure {
-      margin: var(--sp-2) 0 0;
-      padding: var(--sp-2);
-      border: 1px solid var(--line);
-    }
-
-    .deako-demo-title {
-      display: block;
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: var(--fs-proof);
-      font-weight: 500;
-    }
-
-    .deako-demo-player {
-      margin: var(--sp-2) 0 var(--sp-1);
-    }
-
-    .deako-demo-preview {
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background: var(--ink);
-      color: white;
-    }
-
-    .deako-demo-preview img, .deako-demo-preview span {
-      grid-area: 1 / 1;
-    }
-
-    .deako-demo-preview img, .deako-demo-player iframe {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 0;
-    }
-
-    .deako-demo-preview img {
-      object-fit: cover;
-    }
-
-    .deako-demo-preview span {
-      z-index: 1;
-      padding: var(--sp-1) var(--sp-2);
-      border-radius: 4px;
-      background: var(--ink);
-      font-weight: 600;
-    }
-
-    .deako-demo a {
-      color: var(--blood);
-      text-underline-offset: 0.2em;
-    }
-
-    .deako-demo .deako-demo-preview {
-      color: white;
-      text-decoration: none;
-    }
-
-    .deako-demo-preview:focus-visible {
-      outline: 2px solid var(--blood);
-      outline-offset: 3px;
-    }
+    .deako-demo figure { margin-top: var(--gap-s); padding: 16px; border: 1px solid var(--line); font-size: var(--fs-small); color: var(--muted); }
+    .deako-demo-title { display: block; margin-bottom: 4px; color: var(--ink); font-family: var(--serif); font-size: var(--fs-body); font-weight: 500; }
+    .deako-demo-player { margin: var(--gap-s) 0 8px; }
+    .deako-demo-preview { display: grid; place-items: center; overflow: hidden; background: var(--ink); color: white; }
+    .deako-demo-preview img, .deako-demo-preview span { grid-area: 1 / 1; }
+    .deako-demo-preview img, .deako-demo-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+    .deako-demo-preview img { object-fit: cover; height: auto; }
+    .deako-demo-preview span { z-index: 1; padding: 10px 18px; border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 600; }
+    .deako-demo a { color: var(--blood); }
+    .deako-demo .deako-demo-preview { color: var(--ink); text-decoration: none; }
+    .deako-demo-preview:focus-visible { outline: 2px solid var(--blood); outline-offset: 3px; }
 
     /* ── Synthesis + CTA ── */
-    .synthesis {
-      margin-top: var(--sp-7);
-      font-size: var(--fs-body);
-      line-height: 1.7;
-      color: var(--ink);
-      font-weight: 400;
-    }
-
-    .cta-row { margin-top: var(--sp-5); }
-
+    .synthesis { margin-top: var(--gap-m); }
+    .cta-row { margin-top: var(--gap-m); }
+    .cta-quiet { color: var(--blood); font-weight: 500; }
+    .cta-quiet:hover { color: var(--ink); }
     .cta {
       font-family: var(--serif);
       font-style: italic;
       font-weight: 500;
-      font-size: 1.4rem;
+      font-size: var(--fs-title);
       color: var(--blood);
       text-decoration: none;
-      border-bottom: 2px solid var(--blood);
-      padding-bottom: 3px;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      border-bottom: 1.5px solid currentColor;
+      padding-bottom: 2px;
+      transition: color 0.2s ease;
     }
     .cta .arrow { display: inline-block; font-style: normal; transition: transform 0.2s ease; }
-    .cta:hover { color: var(--ink); border-color: var(--ink); }
+    .cta:hover { color: var(--ink); }
     .cta:hover .arrow { transform: translateX(4px); }
 
-    /* ── Bridge / seam ── */
-    .bridge {
-      padding-top: var(--sp-8);
+    /* ── Story ── */
+    .subhead {
       font-family: var(--serif);
       font-style: italic;
       font-weight: 400;
-      font-size: var(--fs-standfirst);
-      line-height: 1.4;
-      color: var(--ink);
+      font-size: var(--fs-title);
+      line-height: 1.3;
+      margin-bottom: var(--gap-s);
     }
+    .bio p { font-family: var(--serif); font-optical-sizing: auto; font-size: var(--fs-read); line-height: 1.65; }
+    .bio p + p { margin-top: 1em; }
+    .bio + .subhead { margin-top: var(--gap-m); }
+    .bio em { font-style: italic; }
 
-    /* ── Personal narrative ── */
-    .bio { padding-top: var(--sp-4); }
-
-    .bio p {
-      font-size: var(--fs-body);
-      line-height: 1.8;
-      color: var(--ink);
-      font-weight: 400;
-      margin-bottom: var(--sp-3);
-    }
-    .bio p:last-child { margin-bottom: 0; }
-
-    .bio em {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    /* ── Closing zone (Writing · Find me · Footer) ── */
-    .writing-nav {
-      display: inline-block;
-      margin-top: var(--sp-2);
-      font-size: var(--fs-label);
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--blood);
-      text-decoration: none;
-      border-bottom: 1px solid currentColor;
-      padding-bottom: 1px;
-    }
-    .writing-nav:hover { color: var(--ink); }
-    .book-section {
-      border-top: 1px solid var(--line);
-      padding-top: var(--sp-6);
-      margin-top: var(--sp-8);
-    }
-
-    .label + * { margin-top: var(--sp-3); }
-
-    .book-link {
-      display: inline-flex;
-      align-items: baseline;
-      gap: var(--sp-2);
-      color: var(--ink);
-    }
+    /* ── Writing list ── */
+    .essay-list { list-style: none; }
+    .essay-list li + li { margin-top: 20px; }
+    .essay-list .book-link { text-decoration: none; }
     .book-title {
       font-family: var(--serif);
       font-optical-sizing: auto;
       font-weight: 500;
-      font-size: 1.5rem;
+      font-size: var(--fs-title);
+      line-height: 1.3;
       letter-spacing: -0.01em;
     }
-    .book-link.is-disabled .book-title { color: var(--muted); }
-    .book-soon {
-      font-family: var(--sans);
-      font-size: var(--fs-label);
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--faint);
-      border: 1px solid var(--line);
-      border-radius: 100px;
-      padding: 3px 10px;
-    }
-
-    .book-desc {
-      font-size: var(--fs-secondary);
-      color: var(--muted);
-      font-weight: 400;
-      margin-top: var(--sp-2);
-    }
-
-    .essay-list { list-style: none; }
-    .essay-list li + li { margin-top: var(--sp-3); }
-    .essay-list .book-link { text-decoration: none; }
+    .essay-list .book-title::after { content: " →"; color: var(--blood); font-size: 0.8em; }
     .essay-list .book-link:hover .book-title { color: var(--blood); }
-    .essay-list time {
-      display: block;
-      margin-top: 2px;
-      font-size: var(--fs-small);
-      color: var(--faint);
-    }
-
-    .more-writing {
-      margin-top: var(--sp-4);
-      font-size: var(--fs-secondary);
-      color: var(--faint);
-    }
-    .more-writing a {
-      color: var(--blood);
-      text-underline-offset: 0.2em;
-    }
+    .essay-list time { display: block; margin-top: 2px; font-size: var(--fs-small); color: var(--faint); }
+    .more-writing { margin-top: var(--gap-m); font-size: var(--fs-small); color: var(--faint); }
+    .more-writing a { color: var(--blood); }
     .more-writing a:hover { color: var(--ink); }
 
-    .links-section { margin-top: var(--sp-6); }
-
-    .links { display: flex; gap: var(--sp-4); flex-wrap: wrap; }
-
+    /* ── Contact ── */
+    .links { display: flex; gap: var(--gap-m); flex-wrap: wrap; margin-top: var(--gap-m); }
     .link-item {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--sp-1);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: var(--fs-secondary);
-      font-weight: 500;
-      border-bottom: 1px solid transparent;
-      padding-bottom: 2px;
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; font-weight: 500;
+      border-bottom: 1px solid transparent; padding-bottom: 2px;
       transition: border-color 0.2s ease, color 0.2s ease;
     }
     .link-item svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
     .link-item:hover { color: var(--blood); border-color: var(--blood); }
 
     .footer {
-      margin-top: var(--sp-6);
-      padding-top: var(--sp-3);
+      margin-top: calc(var(--gap-l) / 2);
+      padding-top: 16px;
       border-top: 1px solid var(--line);
       font-size: var(--fs-small);
       color: var(--faint);
-      letter-spacing: 0.02em;
-    }
-
-    /* ── Motion: restrained reveal (progressive enhancement) ── */
-    html.js [data-reveal] { opacity: 0; transform: translateY(10px); }
-    html.js [data-reveal].in {
-      opacity: 1; transform: none;
-      transition: opacity 0.7s cubic-bezier(.2,.6,.2,1), transform 0.7s cubic-bezier(.2,.6,.2,1);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html.js [data-reveal] { opacity: 1; transform: none; }
     }
 
     /* ── Responsive ── */
     @media (max-width: 620px) {
-      body { padding: 0 var(--sp-3); }
-      .container { padding: var(--sp-6) 0 var(--sp-7); }
-      .masthead { flex-direction: column-reverse; align-items: flex-start; gap: var(--sp-3); }
-      .portrait { width: 76px; height: 76px; }
-      .lede { padding-top: var(--sp-5); }
-      .proof, .synthesis { margin-top: var(--sp-6); }
-      .cta { font-size: 1.25rem; }
-      .bridge { padding-top: var(--sp-7); }
-      .book-section { margin-top: var(--sp-7); }
+      .container { padding-top: 40px; }
+      .masthead { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center; }
+      .masthead-id { display: contents; }
+      /* at phone sizes the name is ~8.8em wide: size it to the space left beside the 52px photo */
+      .masthead h1 { grid-column: 1; grid-row: 1; white-space: nowrap;
+                     font-size: min(2.4rem, calc((100cqw - 66px) / 9.1)); }  /* exact fit; --fs-display is the fallback */
+      .portrait { grid-column: 2; grid-row: 1 / span 2; width: 52px; height: 52px; }
+      .tagline { grid-column: 1; grid-row: 2; gap: 2px 16px; margin-top: 8px; }
+      .tagline span + span::before { content: none; }
     }
   </style>
 </head>
@@ -485,8 +249,7 @@
     <header class="masthead">
       <div class="masthead-id">
         <h1>Alexander Strunkin</h1>
-        <p class="tagline">Founder &nbsp;·&nbsp; Immigrant &nbsp;·&nbsp; Builder &nbsp;·&nbsp; Collector of Stories</p>
-        <a class="writing-nav" href="writing/">Writing</a>
+        <p class="tagline"><span>Founder</span><span>Immigrant</span><span>Builder</span><span>Collector of Stories</span></p>
       </div>
       <div class="portrait">
         <img src="photo-400.jpg" alt="Alexander Strunkin" width="400" height="400" />
@@ -494,9 +257,10 @@
     </header>
 
     <!-- Lede: the 0→1 opening as standfirst -->
-    <section class="lede">
+    <section class="lede section">
+      <p class="label">Work</p>
       <p class="standfirst">
-        I've run <span class="hl">0→1</span> more than a hundred times — as a founder, as an early employee, inside Indeed's incubator, and leading a Y Combinator Startup School batch. Enough reps to have developed real taste for what customers actually want, and the judgment to kill what they don't.
+        I’ve run <span class="hl">0→1</span> more than a hundred times — as a founder, as an early employee, inside Indeed’s incubator, and leading a Y Combinator Startup School batch. Enough reps to have developed real taste for what customers actually want, and the judgment to kill what they don’t.
       </p>
       <p>
         Five startups as founder or early employee. A dozen more backed. Products taken from nothing to scale at both startups and enterprises like Indeed and Microsoft.
@@ -505,14 +269,9 @@
 
     <!-- Proof: light bullet list -->
     <ul class="proof">
-      <li data-reveal>
-        <span class="proof-name">GreenLite</span> — In <strong>eight weeks</strong>, I took the Jurisdiction Complexity Index
-        from idea to an enterprise deal covering all new U.S. locations for the world’s largest veterinary care network.
-        I ran customer discovery and wrote the code myself, partnering with sales to close the deal.
-        <strong>Some of the largest companies in the U.S. now use the index to decide where and when to build.</strong>
-      </li>
-      <li data-reveal><span class="proof-name">Tennr</span> — Founding PM at the fastest-growing AI healthtech startup in the US.</li>
-      <li data-reveal>
+      <li><span class="proof-name">GreenLite</span> — Took a new product from idea to an enterprise deal in 8 weeks, covering all new U.S. sites for the world’s largest vet care network.</li>
+      <li><span class="proof-name">Tennr</span> — Founding PM at the fastest-growing AI healthtech startup in the US.</li>
+      <li>
         <span class="proof-name">Deako</span> — Co-founder &amp; CPO. Smart lighting now pre-installed in roughly 1 in 7 new single-family homes in the U.S.
         <details class="deako-demo">
           <summary>Watch my 2016 demo</summary>
@@ -527,34 +286,35 @@
             <div class="deako-demo-player">
               <a class="deako-demo-preview" href="https://www.youtube.com/watch?v=Zo_KhEV12bs">
                 <img src="https://i.ytimg.com/vi/Zo_KhEV12bs/hqdefault.jpg" width="480" height="360" loading="lazy" alt="" />
-                <span>Play the demo</span>
+                <span>▶&nbsp; Play the demo</span>
               </a>
             </div>
             <a href="https://www.youtube.com/watch?v=Zo_KhEV12bs">Watch on YouTube</a>
           </figure>
         </details>
       </li>
-      <li data-reveal><span class="proof-name">Limeade</span> — Early engineer → Director of Engineering. Company went public.</li>
-      <li data-reveal><span class="proof-name">GradeEdge</span> — Co-founder. Acquired.</li>
-      <li data-reveal><span class="proof-name">Indeed</span> — Led 10 product teams across Seattle and Tokyo testing new bets; the winners were absorbed into core lines or spun out as standalone businesses inside an $8B-by-revenue company.</li>
-      <li data-reveal><span class="proof-name">Y Combinator</span> — One of a small group of alumni chosen to lead a Startup School batch.</li>
+      <li><span class="proof-name">Limeade</span> — Early engineer → Director of Engineering. Company went public.</li>
+      <li><span class="proof-name">GradeEdge</span> — Co-founder. Acquired.</li>
+      <li><span class="proof-name">Indeed</span> — Led 10 product teams across Seattle and Tokyo testing new bets; the winners were absorbed into core lines or spun out as standalone businesses inside an $8B-by-revenue company.</li>
+      <li><span class="proof-name">Y Combinator</span> — One of a small group of alumni chosen to lead a Startup School batch.</li>
     </ul>
 
     <!-- Synthesis -->
     <p class="synthesis">
-      Engineering depth, hands-on leadership, and range across early-stage, scaled enterprise, and venture. It's what lets me walk into ambiguity and find the highest-leverage problem fast.
+      Engineering depth, hands-on leadership, and range across early-stage, scaled enterprise, and venture. It’s what lets me walk into ambiguity and find the highest-leverage problem fast.
     </p>
 
     <!-- CTA -->
     <div class="cta-row">
-      <a class="cta" href="mailto:alexanderstr@gmail.com">Building something? Let's talk <span class="arrow">→</span></a>
+      <a class="cta-quiet" href="mailto:alexanderstr@gmail.com">Building something? Let’s talk <span class="arrow">→</span></a>
     </div>
 
     <!-- Bridge -->
-    <p class="bridge">That's the resume. Here's the rest of it.</p>
-
     <!-- Personal narrative -->
-    <section class="bio" id="story">
+    <div class="section" id="story">
+    <p class="label">Story</p>
+    <h2 class="subhead">That’s the resume. Here’s the rest of it.</h2>
+    <section class="bio">
       <p>
         I moved to the U.S. from Russia at 19 with $2,000, one contact, and a stubborn belief that life could be bigger than the world I came from.
       </p>
@@ -565,36 +325,37 @@
         But the titles are not really the point.
       </p>
       <p>
-        The point is that I've spent most of my life trying to understand how people rebuild themselves. I've had to do it more than once: as an immigrant, as a founder, after burnout, after heartbreak, after losing direction, and after realizing that achievement alone does not make a life feel whole.
+        The point is that I’ve spent most of my life trying to understand how people rebuild themselves. I’ve had to do it more than once: as an immigrant, as a founder, after burnout, after heartbreak, after losing direction, and after realizing that achievement alone does not make a life feel whole.
       </p>
       <p>
-        I'm drawn to people who take risks, ask honest questions, and are willing to begin again. I love stories about reinvention, friendship, ambition, family, love, absurd accidents, and the invisible hands that seem to guide us from one chapter to the next.
+        I’m drawn to people who take risks, ask honest questions, and are willing to begin again. I love stories about reinvention, friendship, ambition, family, love, absurd accidents, and the invisible hands that seem to guide us from one chapter to the next.
       </p>
       <p>
         A lot of my life has been shaped by bold moves. Some worked. Some hurt. Most taught me something.
       </p>
       <p>
-        <em>These days, I'm trying to live with more presence, more gratitude, more discipline, and more openness</em> — while still keeping the part of me that loves adventure, ideas, and a slightly unreasonable bet on the future.
+        <em>These days, I’m trying to live with more presence, more gratitude, more discipline, and more openness</em> — while still keeping the part of me that loves adventure, ideas, and a slightly unreasonable bet on the future.
       </p>
       <p>
         I live in New York City and write about the moments, people, mistakes, and unlikely turns that shaped me.
       </p>
+    </section>
+    <h2 class="subhead">And underneath all of it is a deep gratitude for America.</h2>
+    <section class="bio">
       <p>
-        And underneath all of it is a deep gratitude for America.
-      </p>
-      <p>
-        The intensity of my journey, the sheer number of opportunities, and the altitude of those opportunities would have been hard to imagine anywhere else. I arrived with very little, but I found a country where people opened doors, made introductions, gave chances, rewarded effort, and believed that a person's future did not have to be limited by his past.
+        The intensity of my journey, the sheer number of opportunities, and the altitude of those opportunities would have been hard to imagine anywhere else. I arrived with very little, but I found a country where people opened doors, made introductions, gave chances, rewarded effort, and believed that a person’s future did not have to be limited by his past.
       </p>
       <p>
         That is what the American Dream means to me. Not a guarantee. Not an easy path. But a beacon of hope for people around the world: that there is a place where dreams can become real if you work hard, take risks, keep learning, and refuse to give up.
       </p>
       <p>
-        My story is just one small version of that dream. And despite all of America's imperfections, <em>I still believe it is one of the best places on earth for immigrants, entrepreneurs, builders, and anyone stubborn enough to believe that life can become bigger than where it began.</em>
+        My story is just one small version of that dream. And despite all of America’s imperfections, <em>I still believe it is one of the best places on earth for immigrants, entrepreneurs, builders, and anyone stubborn enough to believe that life can become bigger than where it began.</em>
       </p>
     </section>
+    </div>
 
     <!-- Writing -->
-    <div class="book-section">
+    <div class="section">
       <p class="label">Writing</p>
       <ul class="essay-list">
         <li><a class="book-link" href="writing/radical-focus/"><span class="book-title">Radical Focus</span></a><time datetime="2026-11">November 2026</time></li>
@@ -605,8 +366,9 @@
     </div>
 
     <!-- Find me -->
-    <div class="links-section">
+    <div class="section">
       <p class="label">Find me</p>
+      <a class="cta" href="mailto:alexanderstr@gmail.com">Building something? Let’s talk <span class="arrow">→</span></a>
       <div class="links">
         <a class="link-item" href="https://www.linkedin.com/in/alexanderstr/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -623,29 +385,10 @@
       </div>
     </div>
 
-    <div class="footer">
-      © 2026 Alexander Strunkin
-    </div>
+    <footer class="footer">© 2026 Alexander Strunkin</footer>
 
   </div>
 
-  <script>
-    // Restrained scroll reveal — progressive enhancement
-    document.documentElement.classList.add('js');
-    (function () {
-      var items = document.querySelectorAll('[data-reveal]');
-      if (!('IntersectionObserver' in window) || !items.length) {
-        items.forEach(function (el) { el.classList.add('in'); });
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });
-      items.forEach(function (el, i) { el.style.transitionDelay = (i % 6 * 60) + 'ms'; io.observe(el); });
-    })();
-  </script>
   <script>
     const demoPreview = document.querySelector('.deako-demo-preview');
     demoPreview.addEventListener('click', function (event) {

@@ -1,0 +1,75 @@
+/* ==========================================================================
+   site.css — the one design system for every page.
+   Change a colour, size or spacing here and it changes everywhere.
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --paper: #f6f1e7;   /* background */
+  --ink:   #211d18;   /* text */
+  --muted: #6a6153;   /* secondary text */
+  --faint: #756c5d;   /* dates, footers (4.6:1 on paper) */
+  --line:  #d8cfbd;   /* hairline rules */
+  --blood: #8a2b22;   /* the one accent */
+
+  /* Fonts */
+  --serif: 'Fraunces', Georgia, serif;
+  --sans:  'Hanken Grotesk', system-ui, sans-serif;
+
+  /* Type scale — six sizes, nothing else */
+  --fs-display: clamp(2.1rem, 5.4vw, 3rem);  /* 48  name, page and essay titles */
+  --fs-title:   1.375rem;                     /* 22  lead paragraph, subheads, list titles, CTA */
+  --fs-read:    1.1875rem;                    /* 19  reading text (serif): story, essays */
+  --fs-body:    1.0625rem;                    /* 17  regular text */
+  --fs-small:   0.875rem;                     /* 14  dates, footers, small links */
+  --fs-label:   0.75rem;                      /* 12  uppercase labels */
+
+  /* Spacing — three steps for layout, plus two fine steps */
+  --gap-s: 12px;      /* inside a group */
+  --gap-m: 32px;      /* between blocks */
+  --gap-l: 96px;      /* between sections (half above a rule, half below) */
+  --sp-1:  8px;       /* fine: tight pairs, e.g. title → summary */
+  --sp-2:  16px;      /* fine: list items */
+
+  /* Layout */
+  --page: 620px;      /* the one column width */
+}
+
+@media (max-width: 620px) {
+  :root {
+    /* Display size on phones: fits "Alexander Strunkin" beside the 52px photo,
+       and page/essay titles use the same size so every page matches. */
+    --fs-display: min(2.4rem, max(1.5rem, calc((100vw - 114px) / 9.1)));
+    --gap-m: 28px;
+    --gap-l: 72px;
+  }
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+* { font-variation-settings: 'WONK' 0; }   /* calm Fraunces italics */
+html { font-size: 16px; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  padding: 0 24px;
+}
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+.container { max-width: var(--page); margin: 0 auto; padding: 48px 0; }
+
+/* Small red uppercase label that opens every section */
+.label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blood);
+}

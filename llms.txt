@@ -8,6 +8,7 @@
 
 ## Writing
 
+- [Tools Change, Foundations Don’t](https://alexanderstrunkin.com/writing/tools-change-foundations-dont/) (2026-12): Why the best teams have always mixed experience with energy, and why AI doesn’t change that.
 - [Radical Focus](https://alexanderstrunkin.com/writing/radical-focus/) (2026-11): What the founders behind enduring companies had in common: they picked one bet and went all the way in, and built their teams the same way.
 - [How Fast Does Your Team Find Out It Was Wrong?](https://alexanderstrunkin.com/writing/how-fast-does-your-team-find-out-it-was-wrong/) (2026-08): Why collapsing design, product, and engineering into a single “AI builder” deletes the checkpoints that catch bad decisions before they ship.
 - [Value Accrues to Scarcity](https://alexanderstrunkin.com/writing/value-accrues-to-scarcity/) (2026-08): As AI infrastructure commoditizes, the scarce and valuable work is knowing what to build and turning a capability into something customers pay for.
